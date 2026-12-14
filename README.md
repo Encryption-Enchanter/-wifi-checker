@@ -31,7 +31,7 @@ them, and which ones you don't recognize.
 5. Anything not on your list (and not you or your router) is reported as an
    **unknown device**, with a recommendation.
 
-## Usage
+## Example usage
 
 Real scan of your network:
 
@@ -57,29 +57,9 @@ Scan a specific network (for example if your router uses `10.0.0.0/24`):
 python wifi_checker.py --network 10.0.0.0/24
 ```
 
-## Known devices list
+### What a run looks like
 
-So the tool knows which devices are yours, copy the example file and edit it:
-
-```bash
-cp known_devices.example.json known_devices.json
-```
-
-```json
-[
-  {"mac": "50:C7:BF:11:22:33", "name": "Router / gateway"},
-  {"mac": "5C:3C:27:44:55:66", "name": "My phone"},
-  {"mac": "3C:97:0E:AA:BB:CC", "name": "My laptop"}
-]
-```
-
-Run the checker once, copy the MAC addresses of your own devices from the
-report into `known_devices.json`, and from then on anything new on your
-network stands out immediately. Without the file, every device except you
-and your router is reported as unknown - which is also a fine way to do a
-first audit.
-
-## Sample output (demo mode)
+This is the real output of `python wifi_checker.py --demo` (trimmed). A real scan looks exactly the same, just without the DEMO line and with your actual devices:
 
 ```text
 📶 WIFI CHECKER - Encryption Enchanter
@@ -101,8 +81,39 @@ Devices found: 6 (2 unknown)
 
 --- ALERTS ---
 🚨 Unknown device 192.168.1.57 (24:0A:C4:12:34:56, Espressif (ESP32/ESP8266)) is on your network. If it is not yours, change the WiFi password immediately and reconnect only your own devices.
+🚨 Unknown device 192.168.1.63 (A2:5F:8C:9D:01:23, Randomized MAC (privacy)) is on your network. If it is not yours, change the WiFi password immediately and reconnect only your own devices.
+
+--- SECURITY TIPS ---
+1. Change the default router admin password!
+2. Use WPA3 (or at least WPA2-AES) - never WEP or original WPA.
+3. If you see an unknown device, change the WiFi password immediately and reconnect only your own devices.
+4. Disable WPS on the router - it is a known weak point.
 ...
+
+✅ Check complete!
 ```
+
+## Known devices list
+
+So the tool knows which devices are yours, copy the example file and edit it:
+
+```bash
+cp known_devices.example.json known_devices.json
+```
+
+```json
+[
+  {"mac": "50:C7:BF:11:22:33", "name": "Router / gateway"},
+  {"mac": "5C:3C:27:44:55:66", "name": "My phone"},
+  {"mac": "3C:97:0E:AA:BB:CC", "name": "My laptop"}
+]
+```
+
+Run the checker once, copy the MAC addresses of your own devices from the
+report into `known_devices.json`, and from then on anything new on your
+network stands out immediately. Without the file, every device except you
+and your router is reported as unknown - which is also a fine way to do a
+first audit.
 
 ## Platform notes
 
